@@ -1,0 +1,30 @@
+[package]
+name = "uniffi-bindgen-r"
+# The build metadata names the one UniFFI version this release targets, as
+# the Go and C# generators do; zuffi's runtime reads its contract version.
+version = "0.1.0+v0.33.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MPL-2.0"
+description = "R bindings for UniFFI crates, run by the zuffi R package"
+repository = "https://github.com/pedrobtz/uniffi-bindgen-r"
+readme = "README.md"
+keywords = ["uniffi", "r", "ffi", "bindings"]
+categories = ["development-tools::ffi"]
+exclude = ["/tests/fixtures/target", "/.github"]
+
+[lib]
+name = "uniffi_bindgen_r"
+path = "src/lib.rs"
+
+[[bin]]
+name = "uniffi-bindgen-r"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+camino = "1.0.8"
+# One UniFFI version, pinned exactly: its contract version is the one zuffi
+# reads (zuffi's design, D9), and the bindings IR pipeline is unstable
+# between versions.
+uniffi_bindgen = "=0.33.0"

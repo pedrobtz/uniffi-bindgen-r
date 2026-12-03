@@ -897,6 +897,14 @@ mod tests {
     }
 
     #[test]
+    fn c_keywords_are_not_argument_names() {
+        assert_eq!(c_ident("x"), "x");
+        assert_eq!(c_ident("repeat"), "repeat");
+        assert_eq!(c_ident("default"), "default_");
+        assert_eq!(c_ident("int"), "int_");
+    }
+
+    #[test]
     fn c_types_follow_uniffi_header() {
         assert_eq!(c_type(&FfiType::Int8).unwrap(), "int8_t");
         assert_eq!(c_type(&FfiType::RustBuffer(None)).unwrap(), "RustBuffer");

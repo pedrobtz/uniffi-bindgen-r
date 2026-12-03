@@ -1,0 +1,19 @@
+# zuffi's UniFFI fixture crate, copied from zuffi's tools/uniffi-fixture
+# (src/lib.rs unchanged): its generated bindings are the ones zuffi checks in
+# and tests against the crate.
+[package]
+name = "zuffi_uniffi_fixture"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+# zuffi's build whose `echo_i32` has another signature.
+altered = []
+
+[dependencies]
+uniffi = "=0.33.0"

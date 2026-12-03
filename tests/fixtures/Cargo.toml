@@ -1,0 +1,7 @@
+# The crates the snapshot tests (tests/snapshots.rs) build and generate R
+# bindings for. A workspace of its own, outside the generator's, with its own
+# Cargo.lock resolved for rustc 1.88:
+#   CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback cargo +1.88.0 generate-lockfile
+[workspace]
+members = ["zuffi-fixture", "unsupported"]
+resolver = "2"

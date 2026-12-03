@@ -1,0 +1,2 @@
+# The snapshots are compared byte for byte (after line endings): keep LF.
+tests/snapshots/*.R text eol=lf

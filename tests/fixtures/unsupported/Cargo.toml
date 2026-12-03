@@ -1,0 +1,14 @@
+# What zuffi v0.1.0 cannot carry, beside what it can: the generator leaves the
+# former out with a comment saying why, and binds the rest.
+[package]
+name = "r_unsupported_fixture"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+uniffi = "=0.33.0"

@@ -3,5 +3,5 @@
 # Cargo.lock resolved for rustc 1.88:
 #   CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback cargo +1.88.0 generate-lockfile
 [workspace]
-members = ["zuffi-fixture", "unsupported"]
+members = ["zuffi-fixture", "zuffi-udl", "unsupported"]
 resolver = "2"

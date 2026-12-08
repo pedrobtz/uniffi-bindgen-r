@@ -1,0 +1,18 @@
+# zuffi's UDL fixture crate, copied from zuffi's tools/uniffi-udl-fixture
+# (src/ and build.rs unchanged): a crate whose interface is a `.udl` file,
+# whose generated bindings are the ones zuffi checks in and tests against it.
+[package]
+name = "zuffi_uniffi_udl"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+uniffi = "=0.33.0"
+
+[build-dependencies]
+uniffi = { version = "=0.33.0", features = ["build"] }

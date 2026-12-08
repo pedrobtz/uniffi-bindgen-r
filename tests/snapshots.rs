@@ -231,3 +231,45 @@ fn the_command_refuses_bad_arguments() {
     );
     assert!(uniffi_bindgen_r::VERSION.ends_with("+v0.33.0"));
 }
+
+#[test]
+fn a_udl_crate_run_from_its_workspace_matches_the_snapshot() {
+    // A UDL crate's interface is read from its .udl file, which the generator
+    // finds through `cargo metadata`: it runs where cargo sees the crate, as
+    // zuffi's tools/uniffi-bindgen.sh runs it.
+    let library = fixture_library("zuffi_uniffi_udl");
+    let out = std::env::temp_dir().join(format!("uniffi-bindgen-r-udl-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&out);
+    let o = Command::new(env!("CARGO_BIN_EXE_uniffi-bindgen-r"))
+        .current_dir(root().join("tests").join("fixtures"))
+        .arg("--out-dir")
+        .arg(&out)
+        .arg(library.as_std_path())
+        .output()
+        .expect("running uniffi-bindgen-r");
+    assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+    assert_eq!(String::from_utf8_lossy(&o.stderr), "", "nothing left out");
+    let path = snapshot_path("zuffi_uniffi_udl");
+    let got = std::fs::read_to_string(out.join("zuffi_uniffi_udl.R")).unwrap();
+    if std::env::var_os("UPDATE_SNAPSHOTS").is_some() {
+        std::fs::write(&path, &got).unwrap();
+    }
+    assert!(
+        got == read_snapshot(&path),
+        "the R generated for zuffi_uniffi_udl differs from {}; UPDATE_SNAPSHOTS=1 writes it again",
+        path.display()
+    );
+    std::fs::remove_dir_all(&out).unwrap();
+}
+
+#[test]
+fn a_udl_crate_outside_cargo_s_view_is_an_error() {
+    // run from the generator's own workspace, cargo does not see the fixture
+    // crate, so its .udl file cannot be found: an error, never partial bindings
+    let library = fixture_library("zuffi_uniffi_udl");
+    let e = uniffi_bindgen_r::generate(&library, Some("zuffi_uniffi_udl")).unwrap_err();
+    assert!(
+        format!("{e:#}").contains("UDL file \"zuffi_uniffi_udl\" not found"),
+        "{e:#}"
+    );
+}

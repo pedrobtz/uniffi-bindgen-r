@@ -1,5 +1,5 @@
 # zuffi's UniFFI fixture crate, copied from zuffi's tools/uniffi-fixture
-# (src/lib.rs unchanged): its generated bindings are the ones zuffi checks in
+# (src/lib.rs unchanged, as of zuffi a22c346): its generated bindings are the ones zuffi checks in
 # and tests against the crate.
 [package]
 name = "zuffi_uniffi_fixture"

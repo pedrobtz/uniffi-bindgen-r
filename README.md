@@ -35,6 +35,10 @@ m <- zuffi::uniffi_load("target/release/libmycrate.so")
 m$add(1L, 2L)
 ```
 
+A crate whose interface is a `.udl` file needs one more thing: run the
+command where `cargo metadata` sees the crate (in its package or workspace),
+since the file is read from the crate's sources, not from the library.
+
 `--out-dir DIR` writes it elsewhere (then pass `bindings =` to
 `uniffi_load()`), and `--crate NAME` picks one crate of a library that holds
 several.
@@ -91,8 +95,10 @@ cargo fmt --check
 The snapshot tests build the crates under `tests/fixtures` with cargo and
 compare the generated R with `tests/snapshots/`. `zuffi-fixture` is zuffi's
 own fixture crate (`tools/uniffi-fixture` there): its snapshot is the file
-zuffi checks in and tests against the crate. `unsupported` covers what is left
-out. Both lockfiles are resolved for rustc 1.88:
+zuffi checks in and tests against the crate, and `zuffi-udl` is zuffi's UDL
+fixture (`tools/uniffi-udl-fixture`), the same for a crate defined by a `.udl`
+file. Copy both again when zuffi changes them. `unsupported` covers what is
+left out. Both lockfiles are resolved for rustc 1.88:
 
 ```sh
 CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback cargo +1.88.0 generate-lockfile
